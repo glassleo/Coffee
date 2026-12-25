@@ -703,7 +703,10 @@ local function UpdatePlayerPower(self, event, ...)
 		-- Bar Value
 		local runes = 0
 		for i = 1, 6 do
-			runes = runes + GetRuneCount(i)
+			local _, _, runeReady = GetRuneCooldown(i)
+			if runeReady then
+				runes = runes + 1
+			end
 		end
 		PlayerSecondaryPower.Bar:SetValue(runes/6)
 
